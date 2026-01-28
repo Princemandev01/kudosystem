@@ -1,0 +1,103 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = "file:./kudos.db"
+}
+
+model User {
+  id            String   @id @default(uuid())
+  email         String   @unique
+  name          String
+  department    String?
+  avatarUrl     String?
+  kudosBalance  Int      @default(5) // Monthly kudos allowance remaining
+  totalGiven    Int      @default(0)
+  totalReceived Int      @default(0)
+  isActive      Boolean  @default(true)
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  kudosGiven    Kudos[]  @relation("KudosGiven")
+  kudosReceived Kudos[]  @relation("KudosReceived")
+  badges        UserBadge[]
+
+  @@index([email])
+  @@index([department])
+}
+
+model Category {
+  id          String   @id @default(uuid())
+  name        String   @unique
+  description String?
+  emoji       String   @default("⭐")
+  points      Int      @default(1)
+  isActive    Boolean  @default(true)
+  createdAt   DateTime @default(now())
+
+  kudos Kudos[]
+
+  @@index([name])
+}
+
+model Kudos {
+  id         String   @id @default(uuid())
+  message    String
+  isPublic   Boolean  @default(true)
+  points     Int      @default(1)
+  createdAt  DateTime @default(now())
+
+  giverId    String
+  giver      User     @relation("KudosGiven", fields: [giverId], references: [id])
+
+  receiverId String
+  receiver   User     @relation("KudosReceived", fields: [receiverId], references: [id])
+
+  categoryId String
+  category   Category @relation(fields: [categoryId], references: [id])
+
+  @@index([giverId])
+  @@index([receiverId])
+  @@index([categoryId])
+  @@index([createdAt])
+}
+
+model Badge {
+  id          String   @id @default(uuid())
+  name        String   @unique
+  description String
+  emoji       String
+  requirement String   // JSON string describing unlock criteria
+  createdAt   DateTime @default(now())
+
+  users UserBadge[]
+}
+
+model UserBadge {
+  id        String   @id @default(uuid())
+  earnedAt  DateTime @default(now())
+
+  userId  String
+  user    User   @relation(fields: [userId], references: [id])
+
+  badgeId String
+  badge   Badge  @relation(fields: [badgeId], references: [id])
+
+  @@unique([userId, badgeId])
+}
+
+model AuditLog {
+  id        String   @id @default(uuid())
+  action    String
+  entityType String
+  entityId  String
+  userId    String?
+  metadata  String?  // JSON string for additional data
+  createdAt DateTime @default(now())
+
+  @@index([entityType, entityId])
+  @@index([userId])
+  @@index([createdAt])
+}

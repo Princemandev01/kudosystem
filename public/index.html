@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kudos - Team Recognition System</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <div class="app">
+    <header class="header">
+      <div class="header-content">
+        <h1 class="logo">Kudos</h1>
+        <nav class="nav">
+          <button class="nav-btn active" data-view="feed">Feed</button>
+          <button class="nav-btn" data-view="give">Give Kudos</button>
+          <button class="nav-btn" data-view="leaderboard">Leaderboard</button>
+          <button class="nav-btn" data-view="profile">Profile</button>
+        </nav>
+        <div class="user-select">
+          <label for="currentUser">Acting as:</label>
+          <select id="currentUser"></select>
+        </div>
+      </div>
+    </header>
+
+    <main class="main">
+      <!-- Feed View -->
+      <section id="feed-view" class="view active">
+        <div class="view-header">
+          <h2>Recognition Feed</h2>
+          <p class="subtitle">See what your team is celebrating</p>
+        </div>
+        <div id="kudos-feed" class="feed"></div>
+        <button id="load-more" class="btn btn-secondary">Load More</button>
+      </section>
+
+      <!-- Give Kudos View -->
+      <section id="give-view" class="view">
+        <div class="view-header">
+          <h2>Give Recognition</h2>
+          <p class="subtitle">Appreciate a teammate's contribution</p>
+        </div>
+        <form id="kudos-form" class="kudos-form">
+          <div class="form-group">
+            <label for="receiver">Who do you want to recognize?</label>
+            <select id="receiver" required>
+              <option value="">Select a teammate...</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="category">What are you recognizing?</label>
+            <div id="categories" class="category-grid"></div>
+            <input type="hidden" id="category" required>
+          </div>
+          <div class="form-group">
+            <label for="message">Your message</label>
+            <textarea id="message" rows="4" placeholder="Share what they did and why it matters..." required minlength="5" maxlength="500"></textarea>
+            <span class="char-count"><span id="char-count">0</span>/500</span>
+          </div>
+          <div class="form-group">
+            <label class="checkbox-label">
+              <input type="checkbox" id="isPublic" checked>
+              <span>Share publicly in the feed</span>
+            </label>
+          </div>
+          <button type="submit" class="btn btn-primary btn-large">Send Kudos</button>
+        </form>
+      </section>
+
+      <!-- Leaderboard View -->
+      <section id="leaderboard-view" class="view">
+        <div class="view-header">
+          <h2>Leaderboard</h2>
+          <p class="subtitle">Top contributors this month</p>
+        </div>
+        <div class="leaderboard-controls">
+          <div class="toggle-group">
+            <button class="toggle-btn active" data-type="received">Top Receivers</button>
+            <button class="toggle-btn" data-type="given">Top Givers</button>
+          </div>
+          <select id="leaderboard-period">
+            <option value="month">This Month</option>
+            <option value="week">This Week</option>
+            <option value="all">All Time</option>
+          </select>
+        </div>
+        <div id="leaderboard-list" class="leaderboard-list"></div>
+      </section>
+
+      <!-- Profile View -->
+      <section id="profile-view" class="view">
+        <div class="profile-header">
+          <div class="avatar-large" id="profile-avatar"></div>
+          <h2 id="profile-name"></h2>
+          <p class="profile-dept" id="profile-dept"></p>
+        </div>
+        <div class="profile-stats">
+          <div class="stat-card">
+            <span class="stat-value" id="profile-received">0</span>
+            <span class="stat-label">Received</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-value" id="profile-given">0</span>
+            <span class="stat-label">Given</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-value" id="profile-balance">0</span>
+            <span class="stat-label">Balance</span>
+          </div>
+        </div>
+        <div class="profile-section">
+          <h3>Badges</h3>
+          <div id="profile-badges" class="badges-grid"></div>
+        </div>
+        <div class="profile-section">
+          <h3>Recent Recognition</h3>
+          <div id="profile-kudos" class="feed"></div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Toast notifications -->
+    <div id="toast" class="toast"></div>
+  </div>
+
+  <script src="/app.js"></script>
+</body>
+</html>
